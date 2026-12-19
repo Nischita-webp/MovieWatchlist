@@ -1,0 +1,12 @@
+[
+  { "id": 1, "title": "Spirited Away", "director": "Hayao Miyazaki", "year": 2001, "genre": "Animation", "rating": 9, "watched": true },
+  { "id": 2, "title": "Inception", "director": "Christopher Nolan", "year": 2010, "genre": "Sci-Fi", "rating": 8, "watched": false },
+  { "id": 3, "title": "Parasite", "director": "Bong Joon-ho", "year": 2019, "genre": "Thriller", "rating": 9, "watched": true },
+  { "id": 4, "title": "Whiplash", "director": "Damien Chazelle", "year": 2014, "genre": "Drama", "rating": 8, "watched": true },
+  { "id": 5, "title": "Coco", "director": "Lee Unkrich", "year": 2017, "genre": "Animation", "rating": 8, "watched": true },
+  { "id": 6, "title": "Get Out", "director": "Jordan Peele", "year": 2017, "genre": "Horror", "rating": 8, "watched": false },
+  { "id": 7, "title": "Interstellar", "director": "Christopher Nolan", "year": 2014, "genre": "Sci-Fi", "rating": 9, "watched": false },
+  { "id": 8, "title": "Knives Out", "director": "Rian Johnson", "year": 2019, "genre": "Mystery", "rating": 7, "watched": false },
+  { "id": 9, "title": "Lagaan", "director": "Ashutosh Gowariker", "year": 2001, "genre": "Drama", "rating": 8, "watched": true },
+  { "id": 10, "title": "The Grand Budapest Hotel", "director": "Wes Anderson", "year": 2014, "genre": "Comedy", "rating": 8, "watched": false }
+]
