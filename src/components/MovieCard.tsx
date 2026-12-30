@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Movie } from '../types';
+import { Link } from 'react-router-dom';
 
 interface MovieCardProps {
   movie: Movie;
@@ -16,7 +17,10 @@ export function MovieCard({ movie, onToggleWatched, onEdit, onDelete, readOnly =
 
   return (
     <article className="card">
-      <h3 className="card__title">{movie.title}</h3>
+      <h3 className="card__title">
+        {/** the detail page is protected, so only editable cards link to it */}
+        {readOnly ? movie.title : <Link to={`/movies/${movie.id}`}>{movie.title}</Link>}
+      </h3>
       <p>
         {movie.director} · {movie.year}
       </p>

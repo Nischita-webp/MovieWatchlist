@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
 import { MovieCard } from './MovieCard';
 import type { Movie } from '../types';
 
@@ -13,9 +14,18 @@ const movie: Movie = {
   watched: false,
 };
 
+/** from here the helper starts: renders the card inside a router so Link works */
+function renderCard(props: Partial<Parameters<typeof MovieCard>[0]> = {}) {
+  return render(
+    <MemoryRouter>
+      <MovieCard movie={movie} onToggleWatched={vi.fn()} {...props} />
+    </MemoryRouter>,
+  );
+}
+
 describe('MovieCard', () => {
   it('shows the movie details and watched status', () => {
-    render(<MovieCard movie={movie} onToggleWatched={vi.fn()} />);
+    renderCard();
 
     expect(screen.getByRole('heading', { name: 'Inception' })).toBeInTheDocument();
     expect(screen.getByText('8/10')).toBeInTheDocument();
@@ -24,7 +34,7 @@ describe('MovieCard', () => {
 
   it('calls onToggleWatched when the toggle button is clicked', async () => {
     const onToggle = vi.fn();
-    render(<MovieCard movie={movie} onToggleWatched={onToggle} />);
+    renderCard({ onToggleWatched: onToggle });
 
     await userEvent.click(screen.getByRole('button', { name: 'Mark as watched' }));
 
@@ -33,7 +43,7 @@ describe('MovieCard', () => {
 
   it('asks for confirmation before deleting', async () => {
     const onDelete = vi.fn();
-    render(<MovieCard movie={movie} onToggleWatched={vi.fn()} onDelete={onDelete} />);
+    renderCard({ onDelete });
 
     await userEvent.click(screen.getByRole('button', { name: 'Delete' }));
     expect(onDelete).not.toHaveBeenCalled();
@@ -42,8 +52,13 @@ describe('MovieCard', () => {
     expect(onDelete).toHaveBeenCalledWith(movie);
   });
 
+  it('links the title to the detail page unless read-only', () => {
+    renderCard();
+    expect(screen.getByRole('link', { name: 'Inception' })).toHaveAttribute('href', '/movies/1');
+  });
+
   it('hides the action buttons in read-only mode', () => {
-    render(<MovieCard movie={movie} onToggleWatched={vi.fn()} onDelete={vi.fn()} readOnly />);
+    renderCard({ onDelete: vi.fn(), readOnly: true });
 
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
