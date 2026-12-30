@@ -13,32 +13,43 @@ export function Navbar() {
   }
 
   return (
-    <header>
-      <nav aria-label="Main">
-        <Link to="/">Movie Watchlist</Link>
-        <ul>
-          <li>
-            <NavLink to="/" end>
-              Home
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/movies">My movies</NavLink>
-          </li>
-        </ul>
+    <header className="site-header">
+      <div className="container header-inner">
+        <Link to="/" className="brand">
+          Movie Watchlist
+        </Link>
+
+        <nav aria-label="Main">
+          <ul className="nav-list">
+            <li>
+              <NavLink to="/" end className="nav-link">
+                Home
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/movies" className="nav-link">
+                My movies
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
 
         {/** from here the login / logout section starts */}
-        {isAuthenticated ? (
-          <div>
-            <span>Signed in as {username}</span>
-            <button type="button" onClick={handleLogout}>
-              Log out
-            </button>
-          </div>
-        ) : (
-          <Link to="/login">Log in</Link>
-        )}
-      </nav>
+        <div className="auth-controls">
+          {isAuthenticated ? (
+            <>
+              <span>Signed in as {username}</span>
+              <button type="button" className="btn btn--secondary" onClick={handleLogout}>
+                Log out
+              </button>
+            </>
+          ) : (
+            <Link to="/login" className="btn btn--secondary">
+              Log in
+            </Link>
+          )}
+        </div>
+      </div>
     </header>
   );
 }
