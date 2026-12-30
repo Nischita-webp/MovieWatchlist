@@ -6,6 +6,7 @@ import { Home } from './pages/Home';
 import { Login } from './pages/Login';
 import { Movies } from './pages/Movies';
 import { NotFound } from './pages/NotFound';
+import { MovieDetail } from './pages/MovieDetail';
 
 /** Shared page shell used by every route. */
 function Layout() {
@@ -36,6 +37,11 @@ export default function App() {
             <Route path="movies" element={<Movies />} />
           </Route>
 
+          <Route element={<ProtectedRoute />}>
+          <Route path="movies" element={<Movies />} />
+          <Route path="movies/:id" element={<MovieDetail />} />
+          </Route>
+          
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
